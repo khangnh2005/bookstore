@@ -14,9 +14,11 @@ function format_vnd($amount)
 function get_fallback_categories()
 {
     return array(
+        array('cat_id' => 'gk', 'cat_name' => 'Giáo Khoa'),
+        array('cat_id' => 'kt', 'cat_name' => 'Kinh Tế'),
+        array('cat_id' => 'nn', 'cat_name' => 'Ngoại Ngữ'),
         array('cat_id' => 'td', 'cat_name' => 'Từ Điển'),
         array('cat_id' => 'th', 'cat_name' => 'Tin Học'),
-        array('cat_id' => 'gk', 'cat_name' => 'Giáo Khoa'),
         array('cat_id' => 'vh', 'cat_name' => 'Văn Học'),
     );
 }
@@ -27,6 +29,7 @@ function get_fallback_publishers()
         array('pub_id' => 'gd', 'pub_name' => 'Giáo dục'),
         array('pub_id' => 'hcm', 'pub_name' => 'Tổng Hợp Hồ Chí Minh'),
         array('pub_id' => 'tn', 'pub_name' => 'Thanh Niên'),
+        array('pub_id' => 'vh', 'pub_name' => 'Văn Học'),
         array('pub_id' => 'vhtt', 'pub_name' => 'Văn Hóa Thông Tin'),
     );
 }
@@ -44,6 +47,39 @@ function get_fallback_books()
             'cat_name'    => 'Từ Điển',
             'pub_id'      => 'gd',
             'pub_name'    => 'Giáo dục',
+        ),
+        array(
+            'book_id'     => 'td02',
+            'book_name'   => 'Từ Điển Kinh Doanh Và Tiếp Thị Hiện Đại',
+            'description' => 'Trình bày các thuật ngữ đang sử dụng thịnh hành trong giao dịch kinh doanh và tiếp thị quốc tế.',
+            'price'       => 195000,
+            'img'         => 'td02.gif',
+            'cat_id'      => 'td',
+            'cat_name'    => 'Từ Điển',
+            'pub_id'      => 'vhtt',
+            'pub_name'    => 'Văn Hóa Thông Tin',
+        ),
+        array(
+            'book_id'     => 'td03',
+            'book_name'   => 'Đại Từ Điển Tiếng Việt (Bản mới 2010)',
+            'description' => 'Công trình nghiên cứu kho tàng tiếng Việt đầy đặn, bổ sung nhiều từ ngữ và kiến thức văn hóa mới.',
+            'price'       => 450000,
+            'img'         => 'td03.jpg',
+            'cat_id'      => 'td',
+            'cat_name'    => 'Từ Điển',
+            'pub_id'      => 'hcm',
+            'pub_name'    => 'Tổng Hợp Hồ Chí Minh',
+        ),
+        array(
+            'book_id'     => 'td04',
+            'book_name'   => 'Từ điển y học sức khỏe bệnh lý Anh Anh Việt',
+            'description' => 'Biên soạn để đáp ứng nhu cầu tra cứu và dịch thuật các tư liệu y khoa bằng tiếng Anh.',
+            'price'       => 380000,
+            'img'         => 'td04.jpg',
+            'cat_id'      => 'td',
+            'cat_name'    => 'Từ Điển',
+            'pub_id'      => 'tn',
+            'pub_name'    => 'Thanh Niên',
         ),
         array(
             'book_id'     => 'th01',
@@ -68,15 +104,48 @@ function get_fallback_books()
             'pub_name'    => 'Tổng Hợp Hồ Chí Minh',
         ),
         array(
+            'book_id'     => 'th03',
+            'book_name'   => 'Lập trình web bằng PHP 5.3 và cơ sở dữ liệu MySQL 5.1 (Tập 1)',
+            'description' => 'Hướng dẫn cài đặt môi trường Web bằng PHP, MySQL và Apache cùng các kiến thức SQL căn bản.',
+            'price'       => 76000,
+            'img'         => 'th03.jpg',
+            'cat_id'      => 'th',
+            'cat_name'    => 'Tin Học',
+            'pub_id'      => 'hcm',
+            'pub_name'    => 'Tổng Hợp Hồ Chí Minh',
+        ),
+        array(
+            'book_id'     => 'th06',
+            'book_name'   => 'Quản Trị Windows Server 2008 - Tập 2',
+            'description' => 'Hướng dẫn quản trị hệ thống, Windows Firewall, Server Core và công nghệ ảo hóa.',
+            'price'       => 62000,
+            'img'         => 'th06.jpg',
+            'cat_id'      => 'th',
+            'cat_name'    => 'Tin Học',
+            'pub_id'      => 'hcm',
+            'pub_name'    => 'Tổng Hợp Hồ Chí Minh',
+        ),
+        array(
             'book_id'     => 'th07',
             'book_name'   => 'Kỹ Thuật Lập Trình C - Cơ Sở Và Nâng Cao',
-            'description' => 'Giáo trình lập trình C từ cơ bản đến nâng cao.',
+            'description' => 'Giáo trình lập trình C từ cơ bản đến nâng cao: con trỏ, cấu trúc, tập tin và đồ họa.',
             'price'       => 72000,
             'img'         => 'th07.jpg',
             'cat_id'      => 'th',
             'cat_name'    => 'Tin Học',
             'pub_id'      => 'tn',
             'pub_name'    => 'Thanh Niên',
+        ),
+        array(
+            'book_id'     => 'th88',
+            'book_name'   => 'Sách giáo khoa lớp 10',
+            'description' => 'Tài liệu học tập bộ môn Giáo khoa dành cho học sinh lớp 10.',
+            'price'       => 30000,
+            'img'         => 'th18.jpg',
+            'cat_id'      => 'gk',
+            'cat_name'    => 'Giáo Khoa',
+            'pub_id'      => 'gd',
+            'pub_name'    => 'Giáo dục',
         ),
     );
 }
@@ -290,7 +359,7 @@ $serverSoftware = isset($_SERVER['SERVER_SOFTWARE']) ? $_SERVER['SERVER_SOFTWARE
 $phpVersion = phpversion();
 $mysqlSummary = $db['connected']
     ? ('MySQL ' . $db['mysql_version'] . ' (' . $totalBooksCount . ' sách · ' . count($categories) . ' thể loại · ' . count($publishers) . ' NXB)')
-    : 'Chế độ dữ liệu mẫu (chưa kết nối DB)';
+    : ('Dữ liệu mẫu (' . $totalBooksCount . ' sách · ' . count($categories) . ' thể loại · ' . count($publishers) . ' NXB)');
 $hasActiveFilter = ($search !== '' || $filterCat !== '' || $filterPub !== '');
 ?>
 <!DOCTYPE html>
@@ -308,8 +377,8 @@ $hasActiveFilter = ($search !== '' || $filterCat !== '' || $filterPub !== '');
                 <h1>Bookstore — Quản lý kho sách</h1>
                 <p class="subtitle">Project PHP 5.6 + Nginx + MySQL 8 (Database bookstore: book, category, publisher)</p>
             </div>
-            <div class="status-pill <?php echo $db['connected'] ? 'status-ok' : 'status-warn'; ?>">
-                <?php echo $db['connected'] ? 'MySQL 8: Đã kết nối' : 'Fallback Mode (Offline DB)'; ?>
+            <div class="status-pill status-ok">
+                <?php echo $db['connected'] ? 'MySQL 8: Đã kết nối' : 'Dữ liệu mẫu: Đang hoạt động'; ?>
             </div>
         </div>
     </header>
@@ -330,19 +399,13 @@ $hasActiveFilter = ($search !== '' || $filterCat !== '' || $filterPub !== '');
             </div>
         </section>
 
-        <?php if (!$db['connected']): ?>
-            <div class="alert alert-warn">
-                <strong>Lưu ý:</strong> Hiện chưa kết nối tới MySQL (<?php echo h($db['error']); ?>). Ứng dụng đang hiển thị dữ liệu sách mẫu.
-            </div>
-        <?php endif; ?>
-
         <?php if ($flashMessage !== ''): ?>
             <div class="alert <?php echo $flashType === 'error' ? 'alert-error' : 'alert-success'; ?>">
                 <?php echo h($flashMessage); ?>
             </div>
         <?php endif; ?>
 
-        <div class="layout-grid">
+        <div class="layout-grid<?php echo $db['connected'] ? '' : ' layout-single'; ?>">
             <section class="card">
                 <div class="card-header">
                     <h2>Danh sách sách (<?php echo count($books); ?>)</h2>
@@ -439,63 +502,61 @@ $hasActiveFilter = ($search !== '' || $filterCat !== '' || $filterPub !== '');
                 </div>
             </section>
 
-            <aside class="card">
-                <h2>Thêm sách mới</h2>
-                <form method="post" action="index.php" class="add-form">
-                    <input type="hidden" name="action" value="add" />
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="book_id">Mã sách (tối đa 15 ký tự)</label>
-                            <input id="book_id" name="book_id" type="text" maxlength="15" required placeholder="VD: th99" />
+            <?php if ($db['connected']): ?>
+                <aside class="card">
+                    <h2>Thêm sách mới</h2>
+                    <form method="post" action="index.php" class="add-form">
+                        <input type="hidden" name="action" value="add" />
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book_id">Mã sách (tối đa 15 ký tự)</label>
+                                <input id="book_id" name="book_id" type="text" maxlength="15" required placeholder="VD: th99" />
+                            </div>
+                            <div class="form-group">
+                                <label for="price">Giá bán (VNĐ)</label>
+                                <input id="price" name="price" type="number" min="0" value="120000" required />
+                            </div>
                         </div>
                         <div class="form-group">
-                            <label for="price">Giá bán (VNĐ)</label>
-                            <input id="price" name="price" type="number" min="0" value="120000" required />
+                            <label for="book_name">Tên sách</label>
+                            <input id="book_name" name="book_name" type="text" maxlength="250" required placeholder="VD: Lập trình Docker thực chiến" />
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="book_name">Tên sách</label>
-                        <input id="book_name" name="book_name" type="text" maxlength="250" required placeholder="VD: Lập trình Docker thực chiến" />
-                    </div>
-                    <div class="form-group">
-                        <label for="cat_id">Thể loại</label>
-                        <select id="cat_id" name="cat_id" required>
-                            <option value="">-- Chọn thể loại --</option>
-                            <?php foreach ($categories as $cat): ?>
-                                <option value="<?php echo h($cat['cat_id']); ?>">
-                                    <?php echo h($cat['cat_name']); ?> (<?php echo h($cat['cat_id']); ?>)
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="pub_id">Nhà xuất bản</label>
-                        <select id="pub_id" name="pub_id" required>
-                            <option value="">-- Chọn nhà xuất bản --</option>
-                            <?php foreach ($publishers as $pub): ?>
-                                <option value="<?php echo h($pub['pub_id']); ?>">
-                                    <?php echo h($pub['pub_name']); ?> (<?php echo h($pub['pub_id']); ?>)
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="img">Tên file ảnh (tùy chọn)</label>
-                        <input id="img" name="img" type="text" maxlength="50" placeholder="default.jpg" />
-                    </div>
-                    <div class="form-group">
-                        <label for="description">Mô tả sách (tùy chọn)</label>
-                        <textarea id="description" name="description" rows="3" placeholder="Mô tả ngắn nội dung sách..."></textarea>
-                    </div>
-                    <button
-                        type="submit"
-                        class="btn btn-primary btn-block"
-                        <?php echo $db['connected'] ? '' : 'disabled title="Cần kết nối MySQL để thêm dữ liệu"'; ?>
-                    >
-                        + Thêm sách vào kho
-                    </button>
-                </form>
-            </aside>
+                        <div class="form-group">
+                            <label for="cat_id">Thể loại</label>
+                            <select id="cat_id" name="cat_id" required>
+                                <option value="">-- Chọn thể loại --</option>
+                                <?php foreach ($categories as $cat): ?>
+                                    <option value="<?php echo h($cat['cat_id']); ?>">
+                                        <?php echo h($cat['cat_name']); ?> (<?php echo h($cat['cat_id']); ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pub_id">Nhà xuất bản</label>
+                            <select id="pub_id" name="pub_id" required>
+                                <option value="">-- Chọn nhà xuất bản --</option>
+                                <?php foreach ($publishers as $pub): ?>
+                                    <option value="<?php echo h($pub['pub_id']); ?>">
+                                        <?php echo h($pub['pub_name']); ?> (<?php echo h($pub['pub_id']); ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="img">Tên file ảnh (tùy chọn)</label>
+                            <input id="img" name="img" type="text" maxlength="50" placeholder="default.jpg" />
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Mô tả sách (tùy chọn)</label>
+                            <textarea id="description" name="description" rows="3" placeholder="Mô tả ngắn nội dung sách..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            + Thêm sách vào kho
+                        </button>
+                    </form>
+                </aside>
+            <?php endif; ?>
         </div>
     </main>
 </body>

@@ -1,5 +1,6 @@
 FROM php:8.2-cli-alpine
 RUN docker-php-ext-install mysqli
+ENV USE_SAMPLE_DATA=1
 WORKDIR /var/www/html
 COPY src/ /var/www/html/
 EXPOSE 80

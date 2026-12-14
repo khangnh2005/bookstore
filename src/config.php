@@ -29,6 +29,10 @@ function get_db_connection()
         'database'      => $name,
     );
 
+    if (env_or_default('USE_SAMPLE_DATA', '0') === '1') {
+        return $result;
+    }
+
     if (!class_exists('mysqli')) {
         $result['error'] = 'Extension mysqli chưa được kích hoạt.';
         return $result;
