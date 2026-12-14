@@ -11,15 +11,73 @@ function format_vnd($amount)
     return number_format((int) $amount, 0, ',', '.') . ' đ';
 }
 
+function get_fallback_categories()
+{
+    return array(
+        array('cat_id' => 'td', 'cat_name' => 'Từ Điển'),
+        array('cat_id' => 'th', 'cat_name' => 'Tin Học'),
+        array('cat_id' => 'gk', 'cat_name' => 'Giáo Khoa'),
+        array('cat_id' => 'vh', 'cat_name' => 'Văn Học'),
+    );
+}
+
+function get_fallback_publishers()
+{
+    return array(
+        array('pub_id' => 'gd', 'pub_name' => 'Giáo dục'),
+        array('pub_id' => 'hcm', 'pub_name' => 'Tổng Hợp Hồ Chí Minh'),
+        array('pub_id' => 'tn', 'pub_name' => 'Thanh Niên'),
+        array('pub_id' => 'vhtt', 'pub_name' => 'Văn Hóa Thông Tin'),
+    );
+}
+
 function get_fallback_books()
 {
     return array(
-        array('id' => 1, 'title' => 'Clean Code', 'author' => 'Robert C. Martin', 'category' => 'Kỹ thuật phần mềm', 'price' => 320000, 'stock' => 15),
-        array('id' => 2, 'title' => 'Lập trình PHP & MySQL thực chiến', 'author' => 'Nguyễn Văn An', 'category' => 'Web Development', 'price' => 185000, 'stock' => 24),
-        array('id' => 3, 'title' => 'Docker cho lập trình viên', 'author' => 'Trần Minh Khôi', 'category' => 'DevOps', 'price' => 240000, 'stock' => 12),
-        array('id' => 4, 'title' => 'Designing Data-Intensive Applications', 'author' => 'Martin Kleppmann', 'category' => 'Hệ thống phân tán', 'price' => 450000, 'stock' => 8),
-        array('id' => 5, 'title' => 'Nhà giả kim', 'author' => 'Paulo Coelho', 'category' => 'Văn học', 'price' => 89000, 'stock' => 40),
-        array('id' => 6, 'title' => 'Đắc nhân tâm', 'author' => 'Dale Carnegie', 'category' => 'Kỹ năng sống', 'price' => 95000, 'stock' => 35),
+        array(
+            'book_id'     => 'td01',
+            'book_name'   => 'Từ Điển mẫu câu tiếng Nhật',
+            'description' => 'Tập hợp tất cả các mẫu câu tiếng Nhật. Phong phú, đầy đủ nhất.',
+            'price'       => 450000,
+            'img'         => 'td01.jpg',
+            'cat_id'      => 'td',
+            'cat_name'    => 'Từ Điển',
+            'pub_id'      => 'gd',
+            'pub_name'    => 'Giáo dục',
+        ),
+        array(
+            'book_id'     => 'th01',
+            'book_name'   => '100 thủ thuật với Excel 2010',
+            'description' => '100 thủ thuật ứng với 100 bài tập thực hành được hướng dẫn, giải thích chi tiết.',
+            'price'       => 54000,
+            'img'         => 'th01.gif',
+            'cat_id'      => 'th',
+            'cat_name'    => 'Tin Học',
+            'pub_id'      => 'hcm',
+            'pub_name'    => 'Tổng Hợp Hồ Chí Minh',
+        ),
+        array(
+            'book_id'     => 'th02',
+            'book_name'   => 'Lập trình web bằng PHP 5.3 và cơ sở dữ liệu',
+            'description' => 'Kiến thức về Session, Cookie, giỏ hàng trực tuyến, tìm kiếm và phân trang dữ liệu.',
+            'price'       => 76000,
+            'img'         => 'th02.jpg',
+            'cat_id'      => 'th',
+            'cat_name'    => 'Tin Học',
+            'pub_id'      => 'hcm',
+            'pub_name'    => 'Tổng Hợp Hồ Chí Minh',
+        ),
+        array(
+            'book_id'     => 'th07',
+            'book_name'   => 'Kỹ Thuật Lập Trình C - Cơ Sở Và Nâng Cao',
+            'description' => 'Giáo trình lập trình C từ cơ bản đến nâng cao.',
+            'price'       => 72000,
+            'img'         => 'th07.jpg',
+            'cat_id'      => 'th',
+            'cat_name'    => 'Tin Học',
+            'pub_id'      => 'tn',
+            'pub_name'    => 'Thanh Niên',
+        ),
     );
 }
 
@@ -32,35 +90,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $db['connected']) {
     $action = isset($_POST['action']) ? $_POST['action'] : '';
 
     if ($action === 'add') {
-        $title = isset($_POST['title']) ? trim($_POST['title']) : '';
-        $author = isset($_POST['author']) ? trim($_POST['author']) : '';
-        $category = isset($_POST['category']) ? trim($_POST['category']) : '';
+        $bookId = isset($_POST['book_id']) ? trim($_POST['book_id']) : '';
+        $bookName = isset($_POST['book_name']) ? trim($_POST['book_name']) : '';
+        $catId = isset($_POST['cat_id']) ? trim($_POST['cat_id']) : '';
+        $pubId = isset($_POST['pub_id']) ? trim($_POST['pub_id']) : '';
         $price = isset($_POST['price']) ? max(0, intval($_POST['price'])) : 0;
-        $stock = isset($_POST['stock']) ? max(0, intval($_POST['stock'])) : 0;
+        $img = isset($_POST['img']) ? trim($_POST['img']) : '';
+        $description = isset($_POST['description']) ? trim($_POST['description']) : '';
 
-        if ($title === '' || $author === '' || $category === '') {
+        if ($img === '') {
+            $img = 'default.jpg';
+        }
+
+        if ($bookId === '' || $bookName === '' || $catId === '' || $pubId === '') {
             $flashType = 'error';
-            $flashMessage = 'Vui lòng nhập đầy đủ Tên sách, Tác giả và Thể loại.';
+            $flashMessage = 'Vui lòng nhập đầy đủ Mã sách, Tên sách, Thể loại và Nhà xuất bản.';
+        } elseif (strlen($bookId) > 15) {
+            $flashType = 'error';
+            $flashMessage = 'Mã sách tối đa 15 ký tự.';
         } else {
-            $stmt = $conn->prepare('INSERT INTO books (title, author, category, price, stock) VALUES (?, ?, ?, ?, ?)');
+            $stmt = $conn->prepare('INSERT INTO book (book_id, book_name, description, price, img, pub_id, cat_id) VALUES (?, ?, ?, ?, ?, ?, ?)');
             if ($stmt) {
-                $stmt->bind_param('sssii', $title, $author, $category, $price, $stock);
+                $stmt->bind_param('sssisss', $bookId, $bookName, $description, $price, $img, $pubId, $catId);
                 $ok = $stmt->execute();
+                $errno = $stmt->errno;
                 $stmt->close();
                 if ($ok) {
                     header('Location: index.php?msg=added');
                     exit;
                 }
+                $flashType = 'error';
+                if ($errno === 1062) {
+                    $flashMessage = 'Mã sách đã tồn tại, vui lòng chọn mã khác.';
+                } else {
+                    $flashMessage = 'Không thể thêm sách vào cơ sở dữ liệu.';
+                }
+            } else {
+                $flashType = 'error';
+                $flashMessage = 'Lỗi chuẩn bị câu lệnh SQL.';
             }
-            $flashType = 'error';
-            $flashMessage = 'Không thể thêm sách vào cơ sở dữ liệu.';
         }
     } elseif ($action === 'delete') {
-        $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
-        if ($id > 0) {
-            $stmt = $conn->prepare('DELETE FROM books WHERE id = ?');
+        $bookId = isset($_POST['book_id']) ? trim($_POST['book_id']) : '';
+        if ($bookId !== '') {
+            $stmt = $conn->prepare('DELETE FROM book WHERE book_id = ?');
             if ($stmt) {
-                $stmt->bind_param('i', $id);
+                $stmt->bind_param('s', $bookId);
                 $stmt->execute();
                 $stmt->close();
             }
@@ -80,73 +155,158 @@ if ($msg === 'added') {
 }
 
 $search = isset($_GET['q']) ? trim($_GET['q']) : '';
+$filterCat = isset($_GET['cat']) ? trim($_GET['cat']) : '';
+$filterPub = isset($_GET['pub']) ? trim($_GET['pub']) : '';
+
+$categories = array();
+$publishers = array();
 $books = array();
+$totalBooksCount = 0;
 
 if ($db['connected']) {
-    if ($search !== '') {
-        $like = '%' . $search . '%';
-        $stmt = $conn->prepare('SELECT id, title, author, category, price, stock FROM books WHERE title LIKE ? OR author LIKE ? OR category LIKE ? ORDER BY id DESC');
-        if ($stmt) {
-            $stmt->bind_param('sss', $like, $like, $like);
-            if ($stmt->execute()) {
-                $stmt->bind_result($bId, $bTitle, $bAuthor, $bCategory, $bPrice, $bStock);
-                while ($stmt->fetch()) {
-                    $books[] = array(
-                        'id'       => $bId,
-                        'title'    => $bTitle,
-                        'author'   => $bAuthor,
-                        'category' => $bCategory,
-                        'price'    => $bPrice,
-                        'stock'    => $bStock,
-                    );
-                }
-            }
-            $stmt->close();
+    $catRes = $conn->query('SELECT cat_id, cat_name FROM category ORDER BY cat_name ASC');
+    if ($catRes) {
+        while ($row = $catRes->fetch_assoc()) {
+            $categories[] = $row;
         }
-    } else {
-        $res = $conn->query('SELECT id, title, author, category, price, stock FROM books ORDER BY id DESC');
+        $catRes->free();
+    }
+
+    $pubRes = $conn->query('SELECT pub_id, pub_name FROM publisher ORDER BY pub_name ASC');
+    if ($pubRes) {
+        while ($row = $pubRes->fetch_assoc()) {
+            $publishers[] = $row;
+        }
+        $pubRes->free();
+    }
+
+    $countRes = $conn->query('SELECT COUNT(*) AS cnt FROM book');
+    if ($countRes) {
+        $countRow = $countRes->fetch_assoc();
+        if ($countRow && isset($countRow['cnt'])) {
+            $totalBooksCount = (int) $countRow['cnt'];
+        }
+        $countRes->free();
+    }
+
+    $sql = 'SELECT b.book_id, b.book_name, b.description, b.price, b.img, b.cat_id, c.cat_name, b.pub_id, p.pub_name '
+         . 'FROM book b '
+         . 'LEFT JOIN category c ON b.cat_id = c.cat_id '
+         . 'LEFT JOIN publisher p ON b.pub_id = p.pub_id';
+
+    $where = array();
+    $types = '';
+    $params = array();
+
+    if ($search !== '') {
+        $where[] = '(b.book_id LIKE ? OR b.book_name LIKE ? OR c.cat_name LIKE ? OR p.pub_name LIKE ?)';
+        $like = '%' . $search . '%';
+        $types .= 'ssss';
+        $params[] = $like;
+        $params[] = $like;
+        $params[] = $like;
+        $params[] = $like;
+    }
+    if ($filterCat !== '') {
+        $where[] = 'b.cat_id = ?';
+        $types .= 's';
+        $params[] = $filterCat;
+    }
+    if ($filterPub !== '') {
+        $where[] = 'b.pub_id = ?';
+        $types .= 's';
+        $params[] = $filterPub;
+    }
+
+    if (!empty($where)) {
+        $sql .= ' WHERE ' . implode(' AND ', $where);
+    }
+    $sql .= ' ORDER BY b.book_id ASC';
+
+    if (empty($params)) {
+        $res = $conn->query($sql);
         if ($res) {
             while ($row = $res->fetch_assoc()) {
                 $books[] = $row;
             }
             $res->free();
         }
+    } else {
+        $stmt = $conn->prepare($sql);
+        if ($stmt) {
+            $bindArgs = array($types);
+            foreach ($params as $k => $v) {
+                $bindArgs[] = &$params[$k];
+            }
+            call_user_func_array(array($stmt, 'bind_param'), $bindArgs);
+            if ($stmt->execute()) {
+                $stmt->bind_result($bId, $bName, $bDesc, $bPrice, $bImg, $bCatId, $bCatName, $bPubId, $bPubName);
+                while ($stmt->fetch()) {
+                    $books[] = array(
+                        'book_id'     => $bId,
+                        'book_name'   => $bName,
+                        'description' => $bDesc,
+                        'price'       => $bPrice,
+                        'img'         => $bImg,
+                        'cat_id'      => $bCatId,
+                        'cat_name'    => $bCatName,
+                        'pub_id'      => $bPubId,
+                        'pub_name'    => $bPubName,
+                    );
+                }
+            }
+            $stmt->close();
+        }
     }
 } else {
+    $categories = get_fallback_categories();
+    $publishers = get_fallback_publishers();
     $allSample = get_fallback_books();
-    if ($search === '') {
-        $books = $allSample;
-    } else {
-        foreach ($allSample as $item) {
-            if (
-                stripos($item['title'], $search) !== false ||
-                stripos($item['author'], $search) !== false ||
-                stripos($item['category'], $search) !== false
-            ) {
-                $books[] = $item;
+    $totalBooksCount = count($allSample);
+
+    foreach ($allSample as $item) {
+        if ($filterCat !== '' && $item['cat_id'] !== $filterCat) {
+            continue;
+        }
+        if ($filterPub !== '' && $item['pub_id'] !== $filterPub) {
+            continue;
+        }
+        if ($search !== '') {
+            $matched = (
+                stripos($item['book_id'], $search) !== false ||
+                stripos($item['book_name'], $search) !== false ||
+                stripos($item['cat_name'], $search) !== false ||
+                stripos($item['pub_name'], $search) !== false
+            );
+            if (!$matched) {
+                continue;
             }
         }
+        $books[] = $item;
     }
 }
 
 $serverSoftware = isset($_SERVER['SERVER_SOFTWARE']) ? $_SERVER['SERVER_SOFTWARE'] : php_sapi_name();
 $phpVersion = phpversion();
-$mysqlVersionText = $db['connected'] ? ('MySQL ' . $db['mysql_version']) : 'Chế độ dữ liệu mẫu (chưa kết nối DB)';
+$mysqlSummary = $db['connected']
+    ? ('MySQL ' . $db['mysql_version'] . ' (' . $totalBooksCount . ' sách · ' . count($categories) . ' thể loại · ' . count($publishers) . ' NXB)')
+    : 'Chế độ dữ liệu mẫu (chưa kết nối DB)';
+$hasActiveFilter = ($search !== '' || $filterCat !== '' || $filterPub !== '');
 ?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bookstore — Cửa hàng sách</title>
+    <title>Bookstore — Quản lý kho sách</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
     <header class="topbar">
         <div class="container topbar-inner">
             <div>
-                <h1>Bookstore — Cửa hàng sách</h1>
-                <p class="subtitle">Project PHP 5.6 + Nginx + MySQL 8 (CI/CD &amp; Docker Dev Environment)</p>
+                <h1>Bookstore — Quản lý kho sách</h1>
+                <p class="subtitle">Project PHP 5.6 + Nginx + MySQL 8 (Database bookstore: book, category, publisher)</p>
             </div>
             <div class="status-pill <?php echo $db['connected'] ? 'status-ok' : 'status-warn'; ?>">
                 <?php echo $db['connected'] ? 'MySQL 8: Đã kết nối' : 'Fallback Mode (Offline DB)'; ?>
@@ -166,7 +326,7 @@ $mysqlVersionText = $db['connected'] ? ('MySQL ' . $db['mysql_version']) : 'Ch�
             </div>
             <div class="env-card">
                 <span class="env-label">Database</span>
-                <strong class="env-value"><?php echo h($mysqlVersionText); ?></strong>
+                <strong class="env-value"><?php echo h($mysqlSummary); ?></strong>
             </div>
         </section>
 
@@ -190,11 +350,33 @@ $mysqlVersionText = $db['connected'] ? ('MySQL ' . $db['mysql_version']) : 'Ch�
                         <input
                             type="text"
                             name="q"
-                            placeholder="Tìm tên sách, tác giả, thể loại..."
+                            placeholder="Tìm mã, tên sách, thể loại, NXB..."
                             value="<?php echo h($search); ?>"
                         />
-                        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
-                        <?php if ($search !== ''): ?>
+                        <select name="cat" aria-label="Lọc theo thể loại">
+                            <option value="">-- Tất cả thể loại --</option>
+                            <?php foreach ($categories as $cat): ?>
+                                <option
+                                    value="<?php echo h($cat['cat_id']); ?>"
+                                    <?php echo $filterCat === $cat['cat_id'] ? 'selected' : ''; ?>
+                                >
+                                    <?php echo h($cat['cat_name']); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <select name="pub" aria-label="Lọc theo nhà xuất bản">
+                            <option value="">-- Tất cả NXB --</option>
+                            <?php foreach ($publishers as $pub): ?>
+                                <option
+                                    value="<?php echo h($pub['pub_id']); ?>"
+                                    <?php echo $filterPub === $pub['pub_id'] ? 'selected' : ''; ?>
+                                >
+                                    <?php echo h($pub['pub_name']); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Lọc / Tìm</button>
+                        <?php if ($hasActiveFilter): ?>
                             <a href="index.php" class="btn btn-secondary">Xóa lọc</a>
                         <?php endif; ?>
                     </form>
@@ -204,12 +386,12 @@ $mysqlVersionText = $db['connected'] ? ('MySQL ' . $db['mysql_version']) : 'Ch�
                     <table>
                         <thead>
                             <tr>
-                                <th>#</th>
-                                <th>Tên sách</th>
-                                <th>Tác giả</th>
+                                <th>Mã</th>
+                                <th>Tên sách &amp; Mô tả</th>
                                 <th>Thể loại</th>
+                                <th>Nhà xuất bản</th>
+                                <th>Ảnh</th>
                                 <th class="num">Giá bán</th>
-                                <th class="num">Tồn kho</th>
                                 <?php if ($db['connected']): ?>
                                     <th class="actions">Thao tác</th>
                                 <?php endif; ?>
@@ -225,17 +407,26 @@ $mysqlVersionText = $db['connected'] ? ('MySQL ' . $db['mysql_version']) : 'Ch�
                             <?php else: ?>
                                 <?php foreach ($books as $book): ?>
                                     <tr>
-                                        <td><?php echo (int) $book['id']; ?></td>
-                                        <td class="book-title"><?php echo h($book['title']); ?></td>
-                                        <td><?php echo h($book['author']); ?></td>
-                                        <td><span class="badge"><?php echo h($book['category']); ?></span></td>
+                                        <td><code class="code-id"><?php echo h($book['book_id']); ?></code></td>
+                                        <td>
+                                            <div class="book-title"><?php echo h($book['book_name']); ?></div>
+                                            <?php if (!empty($book['description'])): ?>
+                                                <div class="book-desc"><?php echo h($book['description']); ?></div>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td>
+                                            <span class="badge">
+                                                <?php echo h($book['cat_name'] !== null ? $book['cat_name'] : $book['cat_id']); ?>
+                                            </span>
+                                        </td>
+                                        <td><?php echo h($book['pub_name'] !== null ? $book['pub_name'] : $book['pub_id']); ?></td>
+                                        <td><span class="img-name"><?php echo h($book['img']); ?></span></td>
                                         <td class="num price"><?php echo format_vnd($book['price']); ?></td>
-                                        <td class="num"><?php echo (int) $book['stock']; ?></td>
                                         <?php if ($db['connected']): ?>
                                             <td class="actions">
                                                 <form method="post" action="index.php" onsubmit="return confirm('Xóa sách này?');">
                                                     <input type="hidden" name="action" value="delete" />
-                                                    <input type="hidden" name="id" value="<?php echo (int) $book['id']; ?>" />
+                                                    <input type="hidden" name="book_id" value="<?php echo h($book['book_id']); ?>" />
                                                     <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
                                                 </form>
                                             </td>
@@ -252,27 +443,49 @@ $mysqlVersionText = $db['connected'] ? ('MySQL ' . $db['mysql_version']) : 'Ch�
                 <h2>Thêm sách mới</h2>
                 <form method="post" action="index.php" class="add-form">
                     <input type="hidden" name="action" value="add" />
-                    <div class="form-group">
-                        <label for="title">Tên sách</label>
-                        <input id="title" name="title" type="text" required placeholder="Ví dụ: Refactoring" />
-                    </div>
-                    <div class="form-group">
-                        <label for="author">Tác giả</label>
-                        <input id="author" name="author" type="text" required placeholder="Ví dụ: Martin Fowler" />
-                    </div>
-                    <div class="form-group">
-                        <label for="category">Thể loại</label>
-                        <input id="category" name="category" type="text" required placeholder="Ví dụ: Kỹ thuật phần mềm" />
-                    </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="price">Giá (VNĐ)</label>
-                            <input id="price" name="price" type="number" min="0" value="150000" required />
+                            <label for="book_id">Mã sách (tối đa 15 ký tự)</label>
+                            <input id="book_id" name="book_id" type="text" maxlength="15" required placeholder="VD: th99" />
                         </div>
                         <div class="form-group">
-                            <label for="stock">Số lượng</label>
-                            <input id="stock" name="stock" type="number" min="0" value="10" required />
+                            <label for="price">Giá bán (VNĐ)</label>
+                            <input id="price" name="price" type="number" min="0" value="120000" required />
                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="book_name">Tên sách</label>
+                        <input id="book_name" name="book_name" type="text" maxlength="250" required placeholder="VD: Lập trình Docker thực chiến" />
+                    </div>
+                    <div class="form-group">
+                        <label for="cat_id">Thể loại</label>
+                        <select id="cat_id" name="cat_id" required>
+                            <option value="">-- Chọn thể loại --</option>
+                            <?php foreach ($categories as $cat): ?>
+                                <option value="<?php echo h($cat['cat_id']); ?>">
+                                    <?php echo h($cat['cat_name']); ?> (<?php echo h($cat['cat_id']); ?>)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pub_id">Nhà xuất bản</label>
+                        <select id="pub_id" name="pub_id" required>
+                            <option value="">-- Chọn nhà xuất bản --</option>
+                            <?php foreach ($publishers as $pub): ?>
+                                <option value="<?php echo h($pub['pub_id']); ?>">
+                                    <?php echo h($pub['pub_name']); ?> (<?php echo h($pub['pub_id']); ?>)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="img">Tên file ảnh (tùy chọn)</label>
+                        <input id="img" name="img" type="text" maxlength="50" placeholder="default.jpg" />
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Mô tả sách (tùy chọn)</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Mô tả ngắn nội dung sách..."></textarea>
                     </div>
                     <button
                         type="submit"

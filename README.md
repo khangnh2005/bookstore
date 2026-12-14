@@ -11,7 +11,9 @@ docker compose up -d --build
 Sau khi các container ở trạng thái `running` / `healthy`, mở trình duyệt tại:
 
 - Web app: `http://localhost:8080`
-- MySQL 8 (host port): `localhost:3307` (database `bookstore`, user `bookstore_user`, pass `bookstore_pass`)
+- MySQL 8 (host port): `localhost:3307` (user `bookstore_user`, pass `bookstore_pass`)
+  - Database `bookstore` (`docker/mysql/01_bookstore.sql`): 8 bảng (`book`, `category`, `publisher`, `admin`, `news`, `order`, `order_detail`, `users` — 25 sách)
+  - Database `bookstore_vn` (`docker/mysql/02_bookstore_vn.sql`): 7 bảng (`sach`, `loai`, `nhaxb`, `quantri`, `khachhang`, `hoadon`, `chitiethd` — 25 sách)
 
 Dừng các container:
 
