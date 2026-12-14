@@ -1,0 +1,64 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    image: bookstore-nginx:latest
+    container_name: bookstore-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks:
+      - bookstore-net
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: bookstore-php56:latest
+    container_name: bookstore-php56
+    volumes:
+      - ./src:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: bookstore
+      DB_USER: bookstore_user
+      DB_PASS: bookstore_pass
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - bookstore-net
+
+  db:
+    image: mysql:8.0
+    container_name: bookstore-mysql8
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: bookstore
+      MYSQL_USER: bookstore_user
+      MYSQL_PASSWORD: bookstore_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - bookstore-net
+
+volumes:
+  mysql_data:
+
+networks:
+  bookstore-net:
