@@ -34,9 +34,25 @@ function get_db_connection()
         return $result;
     }
 
-    $conn = @new mysqli($host, $user, $pass, $name, $port);
-    if ($conn->connect_errno) {
-        $result['error'] = $conn->connect_error;
+    if (function_exists('mysqli_report')) {
+        mysqli_report(MYSQLI_REPORT_OFF);
+    }
+
+    $conn = null;
+    try {
+        $conn = mysqli_init();
+        if (!$conn) {
+            $result['error'] = 'Không thể khởi tạo mysqli.';
+            return $result;
+        }
+        $conn->options(MYSQLI_OPT_CONNECT_TIMEOUT, 2);
+        $ok = @$conn->real_connect($host, $user, $pass, $name, $port);
+        if (!$ok) {
+            $result['error'] = $conn->connect_error ? $conn->connect_error : 'Không thể kết nối MySQL.';
+            return $result;
+        }
+    } catch (Exception $e) {
+        $result['error'] = $e->getMessage();
         return $result;
     }
 
