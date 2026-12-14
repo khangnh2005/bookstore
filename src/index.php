@@ -374,7 +374,7 @@ $hasActiveFilter = ($search !== '' || $filterCat !== '' || $filterPub !== '');
     <header class="topbar">
         <div class="container topbar-inner">
             <div>
-                <h1>Bookstore — Quản lý kho sách</h1>
+                <h1>Bookstore 123 — Quản lý kho sách </h1>
                 <p class="subtitle">Project PHP 5.6 + Nginx + MySQL 8 (Database bookstore: book, category, publisher)</p>
             </div>
             <div class="status-pill status-ok">
