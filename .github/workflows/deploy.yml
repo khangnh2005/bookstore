@@ -1,4 +1,4 @@
-name: CI/CD Deploy PHP Bookstore to FTP Hosting
+name: CI/CD Deploy PHP Bookstore to Vercel
 
 on:
   push:
@@ -18,11 +18,11 @@ jobs:
         run: |
           docker run --rm -v ${{ github.workspace }}/src:/app php:5.6-cli sh -c 'for f in /app/*.php; do php -l "$f" || exit 1; done'
 
-      - name: Deploy to FTP Hosting
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./src/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || '/htdocs/' }}
+      - name: Trigger Vercel Production Deploy
+        run: |
+          if [ -z "${{ secrets.VERCEL_DEPLOY_HOOK }}" ]; then
+            echo "Missing VERCEL_DEPLOY_HOOK secret in GitHub Settings -> Secrets and variables -> Actions"
+            exit 1
+          fi
+          curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+          echo ""
